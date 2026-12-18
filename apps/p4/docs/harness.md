@@ -212,7 +212,7 @@ What a part returns (all optional):
 | `tasks` | Durable task definitions, always installed: stored work survives a lost tick |
 | `effect(h, ctx)` | runs once per part function and session objects (a new pair ends the old effect and runs it again with the new objects), before work resumes; commits and reads, never submits or waits |
 | `again(refresh)` | follows live state that is not a grant; build it with `againWhen(watchables, decides)` |
-| `env(location, ctx)` | the execution environment at a location (machine kinds); the first installed part that gives one wins |
+| `env(location, ctx)` | the execution environment at a location (machine kinds); the first installed part that gives one wins; the part is given a context carrying the worker's host, so a background caller's context works through `chord()` |
 | `providers` | model providers, each registered under its thing's id (model provider kinds) |
 | `ready(ctx)` | resolves once what it gives is complete; a resume or a submit waits at most `READY_MS` (10 s) for all parts |
 

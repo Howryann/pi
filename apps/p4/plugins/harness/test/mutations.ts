@@ -723,6 +723,14 @@ const MUTATIONS: readonly Mutation[] = [
 		tests: RUNTIME,
 	},
 	{
+		rule: "§8: OpenHarness.env gives the machine part the worker's host (chord())",
+		file: `${H}/runtime.ts`,
+		find: "opened.value.parts.env(location, withChordHost(runtime.value.host, context))",
+		replace: "opened.value.parts.env(location, context)",
+		tests: RUNTIME,
+		fails: "OpenHarness.env gives the machine part the worker's host",
+	},
+	{
 		rule: "§1.4: a due sleep is resumed at its deadline while the worker lives",
 		file: `${H}/wakeups.ts`,
 		find: "if (Date.now() < at) this.#arm();\n\t\t\t\telse this.#resume();",

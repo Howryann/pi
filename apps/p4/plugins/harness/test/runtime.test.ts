@@ -3046,6 +3046,25 @@ describe("a tool's environment", () => {
 	});
 });
 
+describe("the open harness's environment", () => {
+	it("calls a machine part's env with the worker's host from a background context", async () => {
+		const Remote = testNames.thing("remote", { version: 1, ticks: {}, input: obj({}) });
+		const location = { machine: ids.thing("box", MachineV1), folder: ids.folder("/w") };
+		world = await harnessWorld(context, {
+			holding: holdingOf({ [ModelProviderKind.name]: [PROVIDER], [Remote.name]: [] }),
+			settings: { ...SETTINGS, location },
+			facets: [
+				partFacet("test.remote", Remote, () => ({
+					env: (at, ctx) => chord(async () => ({ id: at.folder, cwd: at.folder }) as never, ctx),
+				})),
+			],
+		});
+		const harness = await world.harness(context);
+		const env = await harness.env(location, context);
+		assert.equal(env?.cwd, "/w", "OpenHarness.env gives the machine part the worker's host");
+	});
+});
+
 describe("where a conversation works", () => {
 	it("moves at once: a run under way takes the new place from its next tool call, and the next run starts there", async () => {
 		const Files = testNames.thing("files", { version: 1, ticks: {}, input: obj({}) });

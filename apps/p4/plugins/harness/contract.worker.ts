@@ -268,7 +268,10 @@ export type OpenHarness = {
 	 * out. What follows the places the agents work in (the prompt plugin's AGENTS.md loads) opens and closes by it.
 	 */
 	readonly locations: Watchable<Readonly<Record<ConversationKey, Location>>>;
-	/** The execution environment at `location`, as the agents' tools get it there (`undefined`: none there). */
+	/**
+	 * The execution environment at `location`, as the agents' tools get it there (`undefined`: none there); the machine
+	 * parts get a context carrying the worker's host, so a background caller's context works through `chord()`.
+	 */
 	env(location: LocationInput, context: Context): Promise<ExecutionEnv | undefined>;
 	/**
 	 * Waits until what the agent holds is applied, its parts are ready and their effects ran, and the settings are

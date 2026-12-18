@@ -339,7 +339,7 @@ export function harnessRuntime(self: StoreSelf<P4Principal>): void {
 		},
 		location: (conversation, context) => opened.value.settings.location(conversationId(conversation), context),
 		locations,
-		env: (location, context) => opened.value.parts.env(location, context),
+		env: (location, context) => opened.value.parts.env(location, withChordHost(runtime.value.host, context)),
 		ready,
 		submit: async (conversation, { text, requestId, author, whenBusy, mentions, entry, chat }, context) => {
 			if (entry !== undefined && RESERVED_KINDS.has(entry.kind))
